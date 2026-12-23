@@ -81,8 +81,8 @@ Boşluk her yanda 0,13 mm, yuva ağızları pahlıdır.
 
 1. İki kamayı `2_govde_kic` ek yüzündeki yuvalara sokun. Geniş kama iskele tarafına, pahlı köşeler yukarı gelir.
 2. `1_govde_bas`'ı kamaların üzerine sürün ve yapıştırın.
-3. `3_ada`'yı güvertedeki iki pime oturtun. Ada ek yerinin üstünü kapatır ve iki yarıyı birlikte tutar.
-4. `4_radar_kulesi`'ni adanın ön ucundaki pime, `5_ana_direk`'i arka ucundaki pime takın.
+3. `3_ada`'yı güvertedeki iki pime yapıştırın. Ada ek yerinin üstünü kapatır ve iki yarıyı birlikte tutar.
+4. `4_radar_kulesi`'ni adanın ön ucundaki pime, `5_ana_direk`'i arka ucundaki pime yapıştırın.
 5. Gemiyi standdaki iki pime oturtun (yapıştırmayın).
 
 Ek yeri 3 numaralı iniş çizgisine denk gelir.
