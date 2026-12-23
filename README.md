@@ -26,8 +26,8 @@ Uçuş güvertesi yüksekliği, ada, direk ve işaretlerin yerleri fotoğraflard
 
 - Pruvada iskele tarafında ski-jump rampa, sancakta alçak ön güverte, yakın savunma topu kulesi ve bodoslama sahanlığı
 - Uçuş güvertesinde pist çizgileri, sarı kesikli orta çizgi, iniş çizgileri ve 1-6 numaraları, turuncu kesikli asansör çerçeveleri, kıçtaki koyu dikdörtgen
-- Sancakta ada: köprüüstü camları, iskeleye taşan iki sıra camlı uçuş kontrol kabini, iki baca grubu, iki kubbe, orta direk, 3-4-5 şeritleri
-- Ön kulede döner radar, arkada platformlu ana direk
+- Sancakta ada: köprüüstü camları, iskeleye taşan iki sıra camlı uçuş kontrol kabini, iki baca evi ve ikişer kalın egzoz borusu, iki kubbe, orta direk, 3-4-5 şeritleri, "ROTOR DÖNERKEN DİKKAT" yazısı (yalnız renkli dosyalarda)
+- Ön kulede silindir üstünde düz tepeli arama radarı, arkada tepesinde ince direk ve küçük disk olan platformlu ana direk
 - Güverte vinci ve bom dayanağı
 - Bordada içinde bot ve donanım olan derin, koyu bot ve platform açıklıkları, büyük kapak çizgileri, panjurlar, lumbarlar, çapa yuvaları, güverte kenarı ağ çerçeveleri
 - Kıçta kaburgalı havuz kapağı ve üstünde sahanlık, bağlama güvertesi, köşe evleri, aradaki derin girinti, babalar
@@ -47,9 +47,9 @@ Uçuş güvertesi yüksekliği, ada, direk ve işaretlerin yerleri fotoğraflard
 |---|---|---|---|---|
 | `1_govde_bas.stl` | gövdenin baş yarısı, vinç ve pruva kulesi dahil | su hattı tablada | 107,5 × 32 × 31,2 | gri, güverte koyu gri |
 | `2_govde_kic.stl` | gövdenin kıç yarısı | su hattı tablada | 124,5 × 32 × 23,1 | gri, güverte koyu gri |
-| `3_ada.stl` | ada üst yapısı | güverte yüzü tablada | 84 × 13 × 23,8 | gri, baca uçları siyah |
-| `4_radar_kulesi.stl` | ön radar kulesi | tabanı tablada | 7,5 × 9 × 11 | gri, anten koyu |
-| `5_ana_direk.stl` | ana direk | tabanı tablada | 11 × 9,6 × 21,5 | gri, tepesi siyah |
+| `3_ada.stl` | ada üst yapısı | güverte yüzü tablada | 84 × 13 × 23,8 | gri, baca borularının uçları bronz |
+| `4_radar_kulesi.stl` | ön radar kulesi | tabanı tablada | 7,5 × 9 × 11 | gri, anten açık gri |
+| `5_ana_direk.stl` | ana direk | tabanı tablada | 11 × 9,6 × 21,5 | gri |
 | `6_ek_kamalari.stl` | iki gövde yarısını birleştiren iki kama | yatık | 14 × 21 × 5 | herhangi |
 | `7_stand.stl` | stand | tabanı tablada | 172 × 46,4 × 11 | siyah, yazı beyaz |
 
@@ -61,6 +61,7 @@ Gövde yarıları A1 mini ve Ender-3 V3 SE tablasına düz olarak sığar.
 Radar kulesi ve direk küçük parçalardır; kenar (brim) kullanın ve yavaş basın.
 Vinç bomu iki ayak arasında yaklaşık 11 mm köprü yapar. Soket tavanları, borda açıklıklarının ve kıç girintisinin tavanları da kısa köprü olarak basılır.
 Güverte çizgileri 0,25 mm derinliğinde yivdir; yivin içini boyayın. Bordadaki L400 yazıları 0,3 mm kabartmadır.
+Borda panjurları bej boyanır. Adanın iskele yüzündeki "ROTOR DÖNERKEN DİKKAT" yazısı 1:1000 ölçekte basılamayacak kadar küçük olduğu için STL'de yoktur, yalnız renkli OBJ/GLB ve .blend dosyalarındadır.
 Maket henüz basılarak denenmedi. Geçmeler sıkı gelirse pim kenarlarını hafifçe zımparalayın.
 
 ## Geçmeler
@@ -103,6 +104,7 @@ Ek yeri 3 numaralı iniş çizgisine denk gelir.
 - Su altı gövdesi ve yumrubaş su hattı modelinde yoktur.
 - Yalnız fotoğrafta görülen baş sancak yakın savunma topu yapıldı. Diğer küçük silah ve sensörlerin çoğu yapılmadı.
 - Güvertede uçak ve helikopter yoktur.
+- Egzoz borularının sayısı, çapı ve yeri ile radar ve direk tepesinin biçimi fotoğraftan göz kararıdır.
 - İnce ayrıntılar (antenler, korkuluk, ağlar) gerçek orandan kalındır veya yapılmamıştır.
 
 ## Klasörler

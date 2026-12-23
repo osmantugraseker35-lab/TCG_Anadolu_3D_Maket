@@ -480,17 +480,18 @@ def ada_yap():
             cam.append(box(u, u + .85, -2.95, -2.0, z0, z1))
         for y in (-5.6, -4.3):
             cam += [box(102.4, 103.15, y, y + .9, z0, z1), box(112.05, 112.8, y, y + .9, z0, z1)]
-    # on bacalar ve kic bacalar
-    bacalar, agiz = [], []
-    for u0, u1, n in ((111.0, 118.0, 3), (146.0, 155.0, 4)):
+    # baca evleri ve egzoz borulari: onde iki, kicta iki kalin boru
+    bacalar, borular, kapak, delik = [], [], [], []
+    for u0, u1 in ((111.0, 118.0), (146.0, 155.0)):
         bacalar.append(kesik(u0, u1, -14.0, -7.8, ADA_Z - .1, u0 + .8, u1 - .3, -13.4, -8.4, 34.2))
-        adim = (u1 - u0 - 1.6)/n
-        for i in range(n):
-            u = u0 + 1.2 + adim*i + adim/2 - .4
-            for y in (-12.2, -9.8):
-                p = cubuk((u, y, 33.9), (u + .9, y, 36.3), .65)
-                agiz.append(p)
-    ekle += bacalar + agiz
+    for u, rr, ust in ((113.0, 1.05, 37.0), (115.9, 1.05, 37.0), (148.4, 1.5, 37.8), (152.0, 1.5, 37.8)):
+        yat = lambda z: (u + (z - 33.9)*.3, -10.9, z)
+        boru = cubuk(yat(33.9), yat(ust), rr, 32)
+        oyuk = cubuk(yat(ust - .7), yat(ust + 1), rr - .5, 24)
+        borular.append(boru - oyuk)
+        kapak.append(boru ^ box(100, 180, -20, 0, ust - 1.6, 45))
+        delik.append(cubuk(yat(ust - .95), yat(ust - .5), rr - .5, 24))
+    ekle += bacalar + borular
     # kubbeler
     for u in (122.5, 141.5):
         ekle += [cyl(u, -9.0, ADA_Z - .1, 31.6, .8), cyl(u, -9.0, 31.3, 32.3, .8, 1.55),
@@ -549,6 +550,9 @@ def ada_yap():
         b = box(u, u + .9, -18, -15.05, 22.6, 23.6)
         koyu.append(box(u, u + .9, -18, -14.65, 22.6, 23.6)); g -= b
     g -= union([box(u, u + .5, -18, -15.0, 28.4, 29.4) for u in np.arange(97.5, 111, 1.0)])
+    c, w = yazi("ROTOR D\u00d6NERKEN D\u0130KKAT", 1.0, .1)
+    uyari = c.mirror([1, 0]).translate([X(140.2), 27.0]).extrude(8).rotate([90, 0, 0])
+    uyari = (g - g.translate([0, -.15, 0])) ^ uyari
     g = g - union(yuva_z(p, u, y, D, 3.7) for p, u, y in ADA_PIM)
     p, u, y, z = RADAR_PIM
     g = g + pim_z(p, u, y, z, 3.0)
@@ -556,10 +560,9 @@ def ada_yap():
     g = g + pim_z(p, u, y, z, 3.0)
     boya = [("gri", None),
             ("cam", None),
-            ("beyaz", union(beyaz)), ("kahve", union(kah)), ("koyu", union(koyu)),
-            ("koyu", union(agiz) ^ box(100, 180, -20, 0, 34.8, 45)),
-            ("kubbe", union([Manifold.sphere(1.65, 32).translate([X(u), -9.0, 32.8]) for u in (122.5, 141.5)] +
-                            [Manifold.sphere(1.35, 32).translate([X(95.5), -5.6, 29.0])]))]
+            ("beyaz", union(beyaz) + uyari), ("kahve", union(kah)), ("koyu", union(koyu)),
+            ("koyu", union(delik)), ("bronz", union(kapak)),
+            ("kubbe", Manifold.sphere(1.35, 32).translate([X(95.5), -5.6, 29.0]))]
     # cam rengi oyugun tabanina
     boya[1] = ("cam", union([box(94.3, 101.6, -4.75, -4.3, 30.45, 31.95), box(94.3, 94.75, -14.9, -4.3, 30.45, 31.95)] +
                             [b for z0, z1 in ((29.15, 30.35), (30.85, 32.35)) for b in
@@ -573,18 +576,17 @@ def radar_yap():
     g = kesik(u - 3.3, u + 3.3, y - 3.2, y + 3.2, z, u - 2.0, u + 2.0, y - 1.9, y + 1.9, 38.6)
     g += cyl(u, y, 38.5, 39.4, 1.9, 2.7) + cyl(u, y, 39.3, 40.6, 2.7)
     g += cyl(u, y, 40.5, 41.9, 1.7)
-    # donen arama radari: egik kutu
-    g += H([(uu, yy, zz) for yy in (y - 3.0, y + 3.0) for uu, zz in
-            ((u - .9, 41.6), (u + .9, 41.6), (u - 1.6, 42.6), (u + 1.6, 42.6), (u - 1.0, 44.4), (u + 1.6, 44.4))]) ^ \
-        H([(uu, yy, zz) for uu in (u - 3, u + 3) for yy, zz in
-           ((y - 1.7, 41.4), (y + 1.7, 41.4), (y - 3.0, 42.8), (y + 3.0, 42.8), (y - 3.0, 45), (y + 3.0, 45))])
+    # arama radari: silindir ustunde duz tepeli kutu, alti pahli
+    g += H([(uu, yy, zz) for uu in (u - 1.7, u + 1.7) for yy, zz in
+            ((y - 1.7, 41.6), (y + 1.7, 41.6), (y - 3.0, 42.9), (y + 3.0, 42.9), (y - 3.0, 43.9), (y + 3.0, 43.9),
+             (y - 2.5, 44.4), (y + 2.5, 44.4))])
     # sahanlik ve sensor kutulari
     g += H([(uu, yy, zz) for yy in (y - 2.0, y + 2.0) for uu, zz in ((u - 2.6, 35.2), (u - 4.2, 36.8), (u - 4.2, 37.4), (u - 2.0, 37.4))])
     g += box(u - 4.0, u - 2.4, y - .8, y + .8, 37.3, 38.8)
     for s in (1, -1):
         g += cubuk((u, y + s*2.2, 36.0), (u, y + s*3.8, 37.6), .55) + cyl(u, y + s*3.8, 37.4, 38.8, .7)
     g -= yuva_z(p, u, y, z, 3.3)
-    return g, [("gri", None), ("koyu", box(u - 4, u + 4, y - 4, y + 4, 41.9, 46))]
+    return g, [("gri", None), ("kubbe", box(u - 4, u + 4, y - 4, y + 4, 41.9, 46))]
 
 
 def direk_yap():
@@ -608,10 +610,10 @@ def direk_yap():
         g += cubuk((u, y, zz - 2.2), (u + 3.4, y, zz + 1.2), .55)
     for du, dy, zz in ((-2.0, 2.2, 40.5), (2.0, -2.2, 40.5), (-1.6, -1.6, 44.1)):
         g += cyl(u + du, y + dy, zz, zz + 1.2, .7)
-    g += Manifold.sphere(.95, 24).translate([X(u), y, 51.0]) + cyl(u, y, 49.6, 50.9, .55, .9)
+    g += cyl(u, y, 49.9, 50.65, .55, 1.3) + cyl(u, y, 50.65, 51.15, 1.3) + cyl(u, y, 51.1, 51.95, .5, seg=16)
     g += Manifold.sphere(1.1, 24).translate([X(u - 3.4), y, 37.6]) + cyl(u - 3.4, y, 35.5, 37.2, .5, .9)
     g -= yuva_z(p, u, y, z, 3.3)
-    return g, [("gri", None), ("koyu", box(u - 8, u + 8, y - 9, y + 9, 45.9, 55))]
+    return g, [("gri", None)]
 
 
 def kama_yap():
