@@ -61,7 +61,7 @@ Gövde yarıları A1 mini ve Ender-3 V3 SE tablasına düz olarak sığar.
 
 0,4 mm uç, 0,12 mm katman, 3 çevre, %15 dolgu, destek yok.
 Radar kulesi ve direk küçük parçalardır; kenar (brim) kullanın ve yavaş basın.
-Vinç bomu iki ayak arasında yaklaşık 11 mm köprü yapar. Soket tavanları, borda açıklıklarının ve kıç girintisinin tavanları da kısa köprü olarak basılır.
+Vinç bomu dayanaklar arasında en çok 5,5 mm köprü yapar. Soket tavanları, borda açıklıklarının ve kıç girintisinin tavanları da kısa köprü olarak basılır.
 Güverte çizgileri 0,25 mm derinliğinde yivdir; yivin içini boyayın. Bordadaki L400 yazıları 0,3 mm kabartmadır.
 Borda panjurları bej boyanır. Adanın iskele yüzündeki "ROTOR DÖNERKEN DİKKAT" yazısı 1:1000 ölçekte basılamayacak kadar küçük olduğu için STL'de yoktur, yalnız renkli OBJ/GLB ve .blend dosyalarındadır.
 Maket henüz basılarak denenmedi. Geçmeler sıkı gelirse pim kenarlarını hafifçe zımparalayın.

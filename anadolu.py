@@ -283,16 +283,20 @@ def govde_yap():
         ekle.append(raf(a, b - .8, 14.6, 16.0, D - .6))
     for a, b in ((36, 60), (60, 91), (178, 200), (200, 221)):
         ekle.append(raf(a, b - .8, -14.6, -16.0, D - .6))
-    # sancakta egik destek kaburgalari
-    for u in np.r_[np.arange(40, 90, 3.2), np.arange(180, 220, 3.2)]:
-        ekle.append(H([(uu, y, z) for uu in (u, u + .6) for y, z in ((-15.2, 16.6), (-15.2, D), (-15.9, D))]))
-
     # borda oyuklari: (u0, u1, taban, tavan, yon, derinlik)
     OYUK = ((23.5, 32.5, 15.0, 18.3, 1, 2.0), (85, 89.5, 14.4, 17.4, 1, 2.2), (95, 106.4, 12.6, 17.0, 1, 2.8),
             (154.5, 158, 15.0, 17.6, 1, 2.0), (166, 177, 13.2, 17.4, 1, 2.8), (178, 189, 13.4, 17.6, -1, 2.8),
             (120.5, 123.5, 14.6, 17.4, -1, 2.0), (172, 175, 14.6, 17.4, -1, 2.0))
     oyuk = [nis(*o) for o in OYUK]
     g = g - union(oyuk)
+    # sancakta egik destek kaburgalari; bordanin iceride kaldigi yerde 45 derece ayakla baglanir, oyukta tavandan baslar
+    for u in np.r_[np.arange(40, 90, 3.2), np.arange(180, 220, 3.2)]:
+        uclar, iy = [(-15.2, 16.6), (-15.2, D), (-15.9, D)], 15.2
+        for _ in range(6):
+            iy = min(15.2, yari(u, 16.6 - (15.2 - iy), SANCAK) - .2)
+        if iy < 15.2:
+            uclar += [(-iy, 16.6 - (15.2 - iy)), (-iy, D)]
+        ekle.append(H([(uu, y, z) for uu in (u, u + .6) for y, z in uclar]) - union(oyuk))
     botlar, dikme = [], []
     for u0, u1, z0, z1, yon, der in OYUK:
         if u1 - u0 > 10:                       # botlu oyuklar: bot ve iki matafora dikmesi
@@ -304,7 +308,7 @@ def govde_yap():
             m = (u0 + u1)/2
             ekle.append(box(m - .7, m + .7, yon*(w - der - .1), yon*(w - .8), z0, z0 + 1.6))
     # pruva iskele: oyugun tabani disa tasan sahanlik
-    ekle.append(raf(23.0, 33.0, 9.4, yari(28, 17, ISKELE), 14.4))
+    ekle.append(raf(23.0, 33.0, 6.5, yari(28, 17, ISKELE), 14.4))
     ekle += [box(26.5, 28.5, 10.0, 12.2, 14.9, 16.6), cubuk((27.5, 11.2, 16.4), (24.8, 12.0, 16.6), .5)]
     ekle += botlar + dikme
     ic_koyu = union([nis(u0, u1, z0, z1, yon, der, .4) ^ ham.translate([0, -yon*.15, 0])
@@ -387,7 +391,10 @@ def govde_yap():
         ekle.append(raf(227.0, KIC, s*14.4, s*15.9, KIC_D - .7))
         for y in (3.0, 6.0, 9.0, 12.5):
             ekle.append(cyl(KIC - 1.4, s*y, KIC_D - .1, KIC_D + 1.3, .6, seg=16))
-    g = g - box(217.0, 222.6, -6.0, 6.0, KIC_D, D - 1.2)
+    # girintinin tavani iki kosede 45 derece: kopru 10 mm altinda
+    pah = union([H([(u, s*y, z) for u in (217.0, 222.6) for y, z in ((6.0, D - 2.5), (6.0, D - 1.2), (4.7, D - 1.2))])
+                 for s in (1, -1)])
+    g = g - (box(217.0, 222.6, -6.0, 6.0, KIC_D, D - 1.2) - pah)
     derz.append(box(216.4, 217.05, -6.0, 6.0, KIC_D, D - 1.2))
     for z in np.arange(KIC_D + .5, D - 1.8, .9):
         ekle.append(H([(u, y, zz) for y in (-6.1, 6.1) for u, zz in ((216.9, z - .1), (217.4, z + .4), (216.9, z + .5))]))
@@ -419,7 +426,8 @@ def govde_yap():
     for u in np.arange(73, 86, 3.0):
         ayak += [box(u, u + .6, -13.4, -12.6, D - .1, D + 2.0)]
     ayak.append(box(73, 86, -13.4, -12.6, D + 1.4, D + 2.0))
-    kol = H([(u, y, z) for y in (-13.4, -12.6) for u, z in ((69, 21.6), (69, 22.8), (76.5, 26.4), (75.0, 26.4))])
+    ayak.append(box(82, 82.6, -13.7, -12.3, D - .1, 26.3))          # bom dayanagi
+    kol = H([(u, y, z) for y in (-13.7, -12.3) for u, z in ((69, 21.6), (69, 22.8), (76.5, 26.4), (75.0, 26.4))])
     ekle += ped + [bom, kol, box(86.5, 90.0, -14.0, -12.0, 27.5, 28.3)] + ayak
 
     # guverte uclarinda kucuk donanim
