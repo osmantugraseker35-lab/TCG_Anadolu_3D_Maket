@@ -68,7 +68,7 @@ The hull halves fit flat on the A1 mini and Ender-3 V3 SE beds.
 
 ## Print settings
 
-0.4 mm nozzle, 0.12 mm layers, 3 perimeters, 15% infill, no supports.
+0.4 mm nozzle, 0.12 mm layers, 3 perimeters, 15% infill, supports on only for `4_radar_kulesi`, off for all other parts ([BASKI.md](BASKI.md)).
 The radar tower and mast are small parts; use a brim and print slowly.
 The crane jib bridges at most 5.5 mm between its rests. Socket ceilings and the ceilings of side openings and the stern recess also print as short bridges.
 Deck lines are grooves 0.25 mm deep; paint the inside of the groove. The L400 lettering on the sides is raised 0.3 mm.
@@ -206,7 +206,7 @@ Gövde yarıları A1 mini ve Ender-3 V3 SE tablasına düz olarak sığar.
 
 ## Baskı ayarı
 
-0,4 mm uç, 0,12 mm katman, 3 çevre, %15 dolgu, destek yok.
+0,4 mm uç, 0,12 mm katman, 3 çevre, %15 dolgu, destek yalnız `4_radar_kulesi` için açık, diğer parçalarda kapalı ([BASKI.md](BASKI.md)).
 Radar kulesi ve direk küçük parçalardır; kenar (brim) kullanın ve yavaş basın.
 Vinç bomu dayanaklar arasında en çok 5,5 mm köprü yapar. Soket tavanları, borda açıklıklarının ve kıç girintisinin tavanları da kısa köprü olarak basılır.
 Güverte çizgileri 0,25 mm derinliğinde yivdir; yivin içini boyayın. Bordadaki L400 yazıları 0,3 mm kabartmadır.
